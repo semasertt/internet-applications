@@ -1,0 +1,12 @@
+th, td {
+  width: 200px;
+  padding: 5px;
+}
+
+td button{
+  margin: 0 2px;
+}
+
+tbody tr:nth-child(odd){
+  background-color: #f2f2f2;
+}

@@ -1,0 +1,39 @@
+ul {
+  list-style-type: square;
+}
+
+#price{
+    color: red;
+    font-weight: bold;
+}
+.description1 {
+    font-style: italic;
+}
+
+h1 ~ h2 {
+    letter-spacing: 5px;
+}
+
+p{
+    font-size: small;
+}
+
+/* This is a comment 
+p ~p{
+    color: grey;
+}
+
+p{ color: red;}
+p{color: blue;  the last one will be applied because of the cascade effect }
+*/
+.description2 {
+    color: red;
+}
+
+#description2 {
+    color: green;
+}
+
+p{
+    color: blue !important;
+}
