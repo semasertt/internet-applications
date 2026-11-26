@@ -35,6 +35,7 @@ export class ElixirDetails { // seçilen iksirin detayını çizen sınıf
         let ingredients = elixir.ingredients.map(i => i.name).join(", "); // malzeme isimlerini virgülle birleştir
         let inventors = elixir.inventors.map(i => ((i.firstName || "") + " " + (i.lastName || "")).trim()).join(", "); // mucitlerin ad soyadını birleştir
 
+        // her bilgiyi ayrı satır olarak ekle
         this.addRow("Difficulty", elixir.difficulty);
         this.addRow("Effect", elixir.effect);
         this.addRow("Side effects", elixir.sideEffects);

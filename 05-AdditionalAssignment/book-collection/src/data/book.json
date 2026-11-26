@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "name": "Thinking, Fast and Slow",
+    "description": "A book about how we think and make decisions.",
+    "image": "https://covers.openlibrary.org/b/isbn/9780374533557-M.jpg",
+    "rating": 5
+  },
+  {
+    "id": 2,
+    "name": "The Selfish Gene",
+    "description": "A book about evolution from the view of genes.",
+    "image": "https://covers.openlibrary.org/b/isbn/9780198788607-M.jpg",
+    "rating": 4
+  },
+  {
+    "id": 3,
+    "name": "A Clockwork Orange",
+    "description": "A novel by Anthony Burgess about violence and free will.",
+    "image": "https://covers.openlibrary.org/b/isbn/9780393312836-M.jpg",
+    "rating": 5
+  }
+]

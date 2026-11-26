@@ -1,0 +1,43 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
+
+input, select, button {
+  padding: 5px;
+  margin: 0 5px 5px 0;
+}
+
+.toolbar {
+  margin: 15px 0;
+}
+
+/* kartlar yan yana, sığmazsa alta geçer */
+.books {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.book {
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+  padding: 10px;
+  background-color: #f2f2f2;
+}
+
+/* bütün resimler aynı boyda */
+.book img {
+  height: 250px;
+  object-fit: contain;
+}
+
+.book h2 {
+  font-size: 18px;
+}
+
+/* puan ve silme butonu kartın altında dursun */
+.book p {
+  flex: 1;
+}
