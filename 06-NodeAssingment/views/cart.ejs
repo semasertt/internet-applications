@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cart</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Your Cart</h1>
+      <a href="/">← Back to shop</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <% if (message) { %>
+      <div class="message"><%= message %></div>
+    <% } %>
+
+    <% if (items.length === 0) { %>
+      <div class="empty-cart">
+        <p class="empty">Your cart is empty.</p>
+        <a class="back" href="/">← Back to shop</a>
+      </div>
+    <% } else { %>
+      <div class="checkout">
+        <!-- left side: products in the cart -->
+        <ul class="cart-list">
+          <% items.forEach(p => { %>
+            <li>
+              <% if (p.image) { %>
+                <img src="/images/<%= p.image %>" alt="<%= p.name %>">
+              <% } else { %>
+                <div class="no-image">No image</div>
+              <% } %>
+              <span class="item-name"><%= p.name %></span>
+              <form method="POST" action="/cart/remove">
+                <input type="hidden" name="id" value="<%= p.id %>">
+                <button class="btn-gray">Remove</button>
+              </form>
+            </li>
+          <% }) %>
+        </ul>
+
+        <!-- right side: order summary and buttons -->
+        <aside class="summary">
+          <h2>Order summary</h2>
+          <p><%= items.length %> item(s) in your cart</p>
+          <form method="POST" action="/cart/finalize">
+            <button class="btn-success btn-block">Finalize purchase</button>
+          </form>
+          <form method="POST" action="/cart/cancel">
+            <button class="btn-danger btn-block">Cancel purchase</button>
+          </form>
+          <a class="back" href="/">← Continue shopping</a>
+        </aside>
+      </div>
+    <% } %>
+  </main>
+</body>
+</html>

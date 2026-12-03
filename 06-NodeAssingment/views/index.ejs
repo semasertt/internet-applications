@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Online Shop</h1>
+      <a href="/cart">🛒 Checkout (<%= cartCount %>)</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <% if (message) { %>
+      <div class="message"><%= message %></div>
+    <% } %>
+
+    <% if (products.length === 0) { %>
+      <p class="empty">All products are sold out.</p>
+    <% } %>
+
+    <div class="products">
+      <% products.forEach(p => { %>
+        <div class="card">
+          <% if (p.image) { %>
+            <img src="/images/<%= p.image %>" alt="<%= p.name %>">
+          <% } else { %>
+            <div class="no-image">No image</div>
+          <% } %>
+          <div class="card-body">
+            <h3><%= p.name %></h3>
+            <form method="POST" action="/cart/add">
+              <input type="hidden" name="id" value="<%= p.id %>">
+              <button>Add to cart</button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </main>
+</body>
+</html>

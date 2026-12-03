@@ -1,0 +1,227 @@
+/* ---------- General ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f5f7;
+  color: #222;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* ---------- Header ---------- */
+header {
+  background: #2d3e50;
+  color: white;
+}
+
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  background: #e67e22;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+header a:hover {
+  background: #cf6d17;
+}
+
+/* ---------- Flash message ---------- */
+.message {
+  background: #e8f4fd;
+  border-left: 5px solid #3498db;
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+/* ---------- Product cards (main page) ---------- */
+/* 3 cards side by side */
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;              /* image corners follow the card's rounded corners */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.card img,
+.card .no-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;             /* fill the box without stretching the photo */
+}
+
+.card-body {
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-body h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.no-image {
+  background: #e0e3e8;
+  color: #888;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Checkout page ---------- */
+/* left: product list, right: summary box */
+.checkout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.cart-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cart-list li {
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.cart-list img,
+.cart-list .no-image {
+  width: 90px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.item-name {
+  flex: 1;                       /* take the free space, pushes Remove button to the right */
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.summary {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.summary h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.summary p {
+  margin: 0 0 6px;
+  color: #555;
+}
+
+.empty-cart {
+  background: white;
+  border-radius: 10px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Buttons ---------- */
+form {
+  margin: 0;
+}
+
+button {
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  color: white;
+  background: #3498db;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+.btn-success { background: #27ae60; }
+.btn-danger  { background: #c0392b; }
+.btn-gray    { background: #7f8c8d; }
+
+.btn-block {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 6px;
+  color: #2d3e50;
+}
+
+.empty {
+  color: #777;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 800px) {
+  .products { grid-template-columns: repeat(2, 1fr); }
+  .checkout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 500px) {
+  .products { grid-template-columns: 1fr; }
+}
